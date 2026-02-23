@@ -1,0 +1,347 @@
+@import "mixins";
+@import "variables";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: $font-family;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+.upper-case {
+  text-transform: uppercase;
+}
+
+.content {
+  .top {
+    background-color: #f4f4f480;
+    padding: 2rem 1.2rem 3.5rem;
+
+    @include flex-center(column);
+    gap: 1.5rem;
+    text-align: center;
+
+    @include respond-to(768px) {
+      gap: 5.2rem;
+      padding: 2.5rem 4rem 4rem;
+    }
+
+    @include respond-to(1024px) {
+      @include flex-center();
+      padding: 5.4rem 8rem 9rem;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .top-left {
+      @include flex-center(column);
+      gap: 1.5rem;
+      @include respond-to(1024px) {
+        flex: 0 0 40%;
+      }
+
+      .headings {
+        width: 100%;
+        @include flex-center(column);
+        gap: 0.4rem;
+
+        @include respond-to(768px) {
+          gap: 1rem;
+        }
+
+        @include respond-to(1024px) {
+        }
+
+        h1 {
+          color: $text-black;
+          font-size: 1.5rem;
+          line-height: 2rem;
+
+          @include respond-to(768px) {
+            font-size: 2.7rem;
+          }
+
+          @include respond-to(1024px) {
+            font-size: 3rem;
+            line-height: 4.875rem;
+
+            width: 100%;
+          }
+        }
+        span {
+          color: $text-black;
+          font-weight: 500;
+
+          @include respond-to(768px) {
+            font-size: 1.4rem;
+          }
+
+          @include respond-to(1024px) {
+            font-size: 1.7rem;
+            font-weight: 700;
+            width: 100%;
+          }
+        }
+      }
+      p {
+        color: $text-grey;
+        line-height: 20px;
+
+        @include respond-to(768px) {
+        }
+
+        @include respond-to(1024px) {
+          font-size: 1.2rem;
+          font-weight: 400;
+          line-height: 1.6rem;
+        }
+      }
+    }
+
+    .top-right {
+      img {
+        width: 100%;
+        object-fit: cover;
+      }
+      @include respond-to(1024px) {
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  .bottom {
+    padding: 2rem 1.2rem 0rem;
+    @include flex-center(column);
+    gap: 1.6rem;
+    text-align: center;
+
+    @include respond-to(768px) {
+      gap: 2.667rem;
+      padding: 4rem 3.133rem 0;
+    }
+
+    @include respond-to(1024px) {
+    }
+
+    .bottom-left {
+      @include flex-center(column);
+      gap: 1.6rem;
+
+      @include respond-to(768px) {
+        gap: 2.2rem;
+      }
+
+      @include respond-to(1024px) {
+      }
+
+      .heading {
+        width: 100%;
+        font-size: 1.26rem;
+        font-weight: 800;
+        span {
+          color: $text-yellow;
+        }
+
+        @include respond-to(360px) {
+          font-size: 1.35rem;
+        }
+
+        @include respond-to(768px) {
+          font-size: 2.7rem;
+          line-height: 3.4rem;
+        }
+
+        @include respond-to(1024px) {
+        }
+      }
+
+      .card-rows {
+        @include flex-center(column);
+        gap: 1.6rem;
+
+        @include respond-to(1024px) {
+        }
+
+        .card-row {
+          @include flex-center();
+          gap: 1.0667rem;
+
+          @include respond-to(768px) {
+            gap: 2.2rem;
+          }
+          @include respond-to(1024px) {
+          }
+          .card {
+            @include flex-center(column);
+            align-items: center;
+            gap: 0.4rem;
+            padding: 1rem 0.6rem;
+            flex: 0 0 6rem;
+            box-shadow: 0 4px 6px #26262633;
+            border-radius: 12px;
+            border: 1px double $text-grey;
+
+            @include respond-to(360px) {
+              gap: 0.5rem;
+              padding: 1rem 0.8rem;
+              flex: 0 0 6.25rem;
+            }
+
+            @include respond-to(768px) {
+              gap: 0.5rem;
+              padding: 1.2rem 1rem;
+              flex: 0 0 10rem;
+            }
+            @include respond-to(1024px) {
+            }
+            .number {
+              font-size: 1.0667rem;
+              color: $text-black;
+              font-weight: 500;
+              @include respond-to(360px) {
+                font-size: 1.2rem;
+              }
+
+              @include respond-to(768px) {
+                font-size: 1.733rem;
+              }
+              @include respond-to(1024px) {
+              }
+            }
+            .text {
+              font-weight: 600;
+              font-size: 0.8rem;
+              color: $text-grey;
+
+              @include respond-to(360px) {
+                font-size: 0.9rem;
+              }
+              @include respond-to(768px) {
+                font-size: 1.33rem;
+              }
+              @include respond-to(1024px) {
+              }
+            }
+          }
+          .row {
+            flex: 1 1 auto;
+            text-align: left;
+            font-weight: 525;
+            color: $text-grey;
+            font-size: 0.9rem;
+            strong {
+              color: $text-black;
+            }
+
+            @include respond-to(360px) {
+              font-size: 1rem;
+            }
+            @include respond-to(768px) {
+              font-size: 1.3rem;
+            }
+
+            @include respond-to(1024px) {
+            }
+          }
+        }
+      }
+    }
+
+    .bottom-right {
+      img {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.bottom.mobile {
+  @include respond-to(1024px) {
+    display: none;
+  }
+}
+
+.bottom.laptop {
+  display: none;
+  @include respond-to(1024px) {
+    padding: 0 9rem;
+    padding-top: 2.5rem;
+    display: block;
+
+    @include flex-center();
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .bottom-left {
+    flex: 0 0 50%;
+    img {
+      width: 100%;
+    }
+
+    @include respond-to(2560px) {
+      flex: 0 0 60%;
+    }
+  }
+  .bottom-right {
+    text-align: left;
+    flex: 1 1 auto;
+    @include flex-center(column);
+    gap: 1rem;
+    .heading {
+      width: 100%;
+      color: $text-black;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 4.875rem;
+    }
+    .rows {
+      @include flex-center(column);
+      gap: 1.5rem;
+      width: 100%;
+
+      .row {
+        width: 100%;
+        font-size: 1.25rem;
+        color: $text-grey;
+
+        strong {
+          color: $text-black;
+        }
+      }
+    }
+    .cards {
+      @include flex-center();
+      justify-content: space-between;
+      text-align: center;
+      font-size: 1.25rem;
+      padding: 2rem 0;
+      width: 100%;
+
+      .card {
+        @include flex-center(column);
+        align-items: center;
+        gap: 0.4rem;
+        padding: 1.8rem 1.25rem;
+        flex: 0 0 8rem;
+        box-shadow: 0 4px 6px #26262633;
+        border-radius: 12px;
+        border: 1px double $text-grey;
+        color: $text-black;
+        .number {
+        }
+        .text {
+        }
+
+        @include respond-to(1440px) {
+          flex: 0 0 10rem;
+        }
+      }
+    }
+  }
+}
